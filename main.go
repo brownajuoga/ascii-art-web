@@ -3,8 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
-	"text/template"
-
+	"html/template"
 	"learn.zone01kisumu.ke/git/aochuka/ascii-art-web/handlers"
 )
 
