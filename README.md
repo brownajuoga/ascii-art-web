@@ -251,17 +251,25 @@ All return 404 Not Found.
 
 4.500 Internal Server Error
 
-  - Triggered when template execution fails:
+  - To test how the server handles an internal error, a temporary testing hook can be added to the handler.
 
-  - Temporarily modify your handler to pass invalid data to the template:
+Add the following check at the beginning of the handler:
 
-    - tmpl.Execute(w, func(){}) // invalid type
 
-  - Then visit:
+```if r.URL.Query().Get("fail") == "1" {
+    http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+    return
+}```
 
-    -http://localhost:8080/
+Run the server and test it using:
 
-Returns 500 Internal Server Error.
+curl -X POST "http://localhost:8080/ascii-art?fail=1"
+
+
+The server should respond with:
+
+500 Internal Server Error
+
 
 ***Notes***
 
