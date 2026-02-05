@@ -1,0 +1,30 @@
+</head>
+<body>
+    <h1>ASCII ART GENERATOR</h1>
+    
+    <form action="/ascii-art" method="POST">
+        <textarea name="text" placeholder="Enter text to convert..." required>{{if .Text}}{{.Text}}{{end}}</textarea>
+        
+        <div class="banner-options">
+            <strong>Select Banner Style:</strong><br>
+            <input type="radio" name="banner" value="standard" checked> Standard
+            <input type="radio" name="banner" value="shadow"> Shadow
+            <input type="radio" name="banner" value="thinkertoy"> Thinkertoy
+        </div>
+        
+        <button type="submit">Convert to ASCII Art</button>
+    </form>
+    
+    {{if .Error}}
+    <div class="error">{{.Error}}</div>
+    {{end}}
+    
+    {{if .Result}}
+    <h3>Result:</h3>
+    <pre>{{.Result}}</pre>
+    {{end}}
+    
+    <hr>
+    <p><strong>CLI Usage:</strong> ./ascii-art "your text" banner-name</p>
+</body>
+</html>
