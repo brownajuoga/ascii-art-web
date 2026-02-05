@@ -222,7 +222,7 @@ Returns 200 OK and the ASCII art result.
 
   - Missing text field
 
-    -curl -i -X POST http://localhost:8080/ascii-art \d "banner=standard"
+    -curl -i -X POST http://localhost:8080/ascii-art -d "banner=standard"
 
 All return 400 Bad Request.
 
@@ -236,7 +236,7 @@ All return 400 Bad Request.
 
   - Non-existent banner
 
-    - curl -i -X POST http://localhost:8080/ascii-art \d "text=Hello&banner=nonexistent"
+    - curl -i -X POST http://localhost:8080/ascii-art -d "text=Hello&banner=nonexistent"
 
 
   - Missing template file
