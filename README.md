@@ -52,11 +52,11 @@ Amon Ochuka
 
 ***If you have a local clone of the ascii-art module:***
 
-go mod edit -replace=learn.zone01kisumu.ke/git/aochuka/ascii-art=>../ascii-art
+go mod edit, use: replace learn.zone01kisumu.ke/git/aochuka/ascii-art => ../ascii-art
 
 go mod tidy
 
-  - replace=… tells Go to use your local folder ../ascii-art instead of fetching from the private repo.
+  - replace… tells Go to use your local folder ../ascii-art instead of fetching from the private repo.
 
   - go mod tidy updates go.sum and cleans unused dependencies.
 
