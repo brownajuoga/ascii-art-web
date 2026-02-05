@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"strings"
+
 	"learn.zone01kisumu.ke/git/aochuka/ascii-art/ascii"
 )
 
@@ -71,15 +72,11 @@ func AsciiArtHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	resultStr := ""
-	for _, line := range result {
-		htmlLine := strings.ReplaceAll(line, " ", "&nbsp;")
-		resultStr += htmlLine + "<br>"
-	}
-
+	// --- FIXED: join lines with newline and execute template only once ---
+	resultStr := strings.Join(result, "\n")
 	w.WriteHeader(http.StatusOK)
 	err = Tmpl.Execute(w, map[string]any{
-		"Result": template.HTML(resultStr),
+		"Result": resultStr,
 	})
 	if err != nil {
 		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
