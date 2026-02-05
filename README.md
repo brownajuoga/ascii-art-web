@@ -256,10 +256,10 @@ All return 404 Not Found.
 Add the following check at the beginning of the handler:
 
 
-```if r.URL.Query().Get("fail") == "1" {
+if r.URL.Query().Get("fail") == "1" {
     http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
     return
-}```
+}
 
 Run the server and test it using:
 
