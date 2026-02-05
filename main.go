@@ -4,7 +4,8 @@ import (
 	"fmt"
 	"os"
 	"html/template"
-	"learn.zone01kisumu.ke/git/aochuka/ascii-art-web/handlers"
+	"ascii-art-web/handlers"
+    "learn.zone01kisumu.ke/git/aochuka/ascii-art/ascii"
 )
 
 func main() {
